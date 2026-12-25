@@ -1,0 +1,17 @@
+{
+  "name": "huseyinpehlivan/php-worktime",
+  "description": "Dependency-free clock interval arithmetic for PHP.",
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.2"
+  },
+  "autoload": {
+    "classmap": [
+      "WorkTime.php"
+    ]
+  },
+  "scripts": {
+    "test": "php test.php"
+  }
+}
