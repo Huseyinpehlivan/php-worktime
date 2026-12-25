@@ -87,7 +87,7 @@ final class WorkTime
             $start = $next['start'];
             $end = $next['end'];
         }
-        return $total + $end - $start;
+        return $total + ($end - $start);
     }
 
     private static function clock(string $value, bool $allowMidnightEnd): int
