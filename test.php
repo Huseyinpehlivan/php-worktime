@@ -24,6 +24,7 @@ expect(W::overlap(W::interval('08:00', '12:00'), W::interval('12:00', '16:00')),
 expect(W::overlap(W::interval('20:00', '08:00'), W::interval('06:00', '10:00', 1)), 120, 'next day overlap');
 expect(W::overlap(W::interval('08:00', '12:00'), W::interval('13:00', '14:00')), 0, 'disjoint');
 expect(W::total([]), 0, 'empty');
+expect(W::total([['start' => 0, 'end' => 10], ['start' => PHP_INT_MAX - 5, 'end' => PHP_INT_MAX]]), 15, 'integer limit');
 expect(W::total([W::interval('08:00', '12:00'), W::interval('10:00', '16:00')]), 480, 'merged');
 expect(W::total([W::interval('13:00', '15:00'), W::interval('08:00', '10:00')]), 240, 'unordered disjoint');
 expect(W::total([W::interval('08:00', '12:00'), W::interval('08:00', '12:00')]), 240, 'duplicate');
