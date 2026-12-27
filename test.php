@@ -53,6 +53,25 @@ try {
     ++$count;
 }
 
+$lastMinute = W::interval('23:59', '24:00');
+$firstMinute = W::interval('00:00', '00:01', 1);
+$acrossMidnight = W::interval('23:59', '00:01');
+expect(W::duration(W::interval('23:59', '00:00')), 1, 'implicit midnight');
+expect(W::overlap($lastMinute, $firstMinute), 0, 'touching at midnight');
+expect(W::total([$firstMinute, $lastMinute]), 2, 'adjacent minutes across days');
+expect(W::overlap($acrossMidnight, $firstMinute), 1, 'one minute after midnight');
+expect(W::overlap($acrossMidnight, W::interval('00:00', '00:01')), 0, 'wrong day');
+expect(W::total([$firstMinute, $acrossMidnight, $lastMinute]), 2, 'midnight containment');
+expect(W::total([W::interval('10:00', '11:00', 1), W::interval('20:00', '08:00'),
+    W::interval('06:00', '10:00', 1)]), 900, 'overnight example in reverse start order');
+
+try {
+    W::interval('23:59', '00:01', PHP_INT_MAX);
+    throw new RuntimeException('Expected overflowing day rejection');
+} catch (InvalidArgumentException) {
+    ++$count;
+}
+
 // Deterministic reference check: covered minutes count exactly once.
 mt_srand(125);
 for ($case = 0; $case < 100; ++$case) {
